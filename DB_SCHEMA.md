@@ -241,6 +241,7 @@ WHERE m.date = (SELECT MAX(date) FROM market_history WHERE code = h.code)
 | `mu` | 마이크론 테크놀로지 | `us_stock` | - | `MU` | 해외 포트폴리오 (글로벌 메모리 반도체) |
 | `qqqm` | 인베스코 나스닥100 ETF | `us_stock` | - | `QQQM` | 해외 포트폴리오 (나스닥100 대표지수) |
 | `tltw` | 미국20년국채 바이라이트 ETF | `us_stock` | - | `TLTW` | 해외 포트폴리오 (미국채 월배당 인컴) |
+| `ant` | 앤트로픽 | `us_stock` | - | `ANT` | 해외 포트폴리오 (AI·프론티어모델) |
 
 ---
 

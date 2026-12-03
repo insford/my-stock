@@ -29,6 +29,7 @@ ITEMS = [
     ('mu', None, 'MU', 'us_stock', '마이크론'),
     ('qqqm', None, 'QQQM', 'us_stock', '인베스코 나스닥100 ETF'),
     ('tltw', None, 'TLTW', 'us_stock', '미국20년국채 바이라이트 ETF'),
+    ('ant', None, 'ANT', 'us_stock', '앤트로픽'),
 ]
 
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))

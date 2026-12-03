@@ -22,7 +22,8 @@ items = [
     ('googl', None, 'GOOGL', 'us_stock'),
     ('mu', None, 'MU', 'us_stock'),
     ('qqqm', None, 'QQQM', 'us_stock'),
-    ('tltw', None, 'TLTW', 'us_stock')
+    ('tltw', None, 'TLTW', 'us_stock'),
+    ('ant', None, 'ANT', 'us_stock')
 ]
 
 def fetch_naver(code, itype):
@@ -98,6 +99,9 @@ for key, code, yahoo_symbol, itype in items:
 # SpaceX 하위 호환 별칭 지원 (spcx -> spacex)
 if 'spcx' in prices:
     prices['spacex'] = prices['spcx']
+# Anthropic 하위 호환 별칭 지원 (ant -> anthropic)
+if 'ant' in prices:
+    prices['anthropic'] = prices['ant']
 
 kst = datetime.timezone(datetime.timedelta(hours=9))
 now_str = datetime.datetime.now(kst).strftime("%Y-%m-%d %H:%M:%S")

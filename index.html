@@ -2030,6 +2030,7 @@
               <option value="MU">마이크론 (MU)</option>
               <option value="QQQM">인베스코 나스닥100 (QQQM)</option>
               <option value="TLTW">미국20년국채 바이라이트 (TLTW)</option>
+              <option value="ANT">앤트로픽 (ANT)</option>
               <option value="CUSTOM">직접 입력 (신규 종목)</option>
             </select>
           </div>
@@ -2654,8 +2655,8 @@
           '#06b6d4', // MU / Cyan
           '#10b981', // NVDA / Emerald
           '#ec4899', // TLTW / Pink
+          '#8b5cf6', // ANT / Violet
           '#38bdf8', // Cash / Sky Blue
-          '#8b5cf6',
           '#14b8a6',
           '#f97316',
           '#64748b'
@@ -2734,6 +2735,7 @@
           { key: 'mu', label: '마이크론 (MU)', color: '#06b6d4' },
           { key: 'nvda', label: '엔비디아 (NVDA)', color: '#10b981' },
           { key: 'tltw', label: '미국채 커버드콜 (TLTW)', color: '#ec4899' },
+          { key: 'ant', label: '앤트로픽 (ANT)', color: '#8b5cf6', altKey: 'anthropic' },
           { key: 'deposit', label: isUsd ? '달러 예수금 (Cash)' : '예수금 (원화 환산)', color: '#38bdf8' }
         ];
 
@@ -3102,6 +3104,8 @@
           priceInput.value = currentLivePrices.qqqm || 296.07;
         } else if (select === 'TLTW') {
           priceInput.value = currentLivePrices.tltw || 21.21;
+        } else if (select === 'ANT' || select === 'ANTHROPIC') {
+          priceInput.value = currentLivePrices.ant || currentLivePrices.anthropic || 85.26;
         }
       }
       onUsTradeFormChange();
@@ -3221,6 +3225,9 @@
           name = '인베스코 나스닥100 ETF';
         } else if (tickerSelect === 'TLTW') {
           name = '미국20년국채 바이라이트 ETF';
+        } else if (tickerSelect === 'ANT' || tickerSelect === 'ANTHROPIC') {
+          name = '앤트로픽';
+          ticker = 'ANT';
         }
 
         shares = parseFloat(document.getElementById('usTradeShares').value) || 0;

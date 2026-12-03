@@ -82,15 +82,15 @@ window.PORTFOLIO_STATE_US_DATA = {
       "price_key": "tltw"
     },
     {
-      "id": "anthropic",
-      "ticker": "ANTHROPIC",
+      "id": "ant",
+      "ticker": "ANT",
       "name": "앤트로픽 (Anthropic)",
-      "category": "AI·비상장(Private)",
+      "category": "빅테크·AI플랫폼",
       "shares": 26,
       "avg_price_usd": 85.26,
       "avg_fx_rate": 1346.75,
-      "is_unlisted": true,
-      "price_key": null
+      "is_unlisted": false,
+      "price_key": "ant"
     }
   ],
   "trade_history": [
