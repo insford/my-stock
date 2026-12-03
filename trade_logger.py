@@ -49,6 +49,80 @@ ASSET_NAMES = {
     'fadu': '파두'
 }
 
+# KOSPI 레벨별 반도체 목표 비중 매트릭스 v2 (2026-12-04 Jake 확정, AGENTS.md §6.1 SSOT)
+# (하한 KOSPI 포함, 레벨, 반도체 목표 %) — 내림차순. 30~70% 10단계, 500pt 경계, 대칭, 캡 없음.
+KOSPI_LEVEL_MATRIX = [
+    (8000, "L9", 30.0),
+    (7500, "L8", 34.4),
+    (7000, "L7", 38.9),
+    (6500, "L6", 43.3),
+    (6000, "L5", 47.8),
+    (5500, "L4", 52.2),
+    (5000, "L3", 56.7),
+    (4500, "L2", 61.1),
+    (4000, "L1", 65.6),
+    (float("-inf"), "L0", 70.0),
+]
+
+# strategy_config 기본값 (DB/portfolio_state.js 에 값이 없을 때만 사용)
+DEFAULT_STRATEGY_CONFIG = {
+    "min_trigger_gap_percent": 8.0,
+    "kospi_min_level": 4000,
+    "kospi_max_level": 8000,
+}
+
+
+def get_target_level(kospi):
+    """KOSPI 지수에 대응하는 (레벨, 반도체 목표 %) 반환 (경계값은 하한 포함)"""
+    for lower, lvl, target in KOSPI_LEVEL_MATRIX:
+        if kospi >= lower:
+            return lvl, target
+    return KOSPI_LEVEL_MATRIX[-1][1], KOSPI_LEVEL_MATRIX[-1][2]
+
+
+def _num(v):
+    """정수값이면 int 로(JSON 표기 4000 유지), 아니면 float"""
+    f = float(v)
+    return int(f) if f.is_integer() else f
+
+
+def load_strategy_config(conn=None):
+    """strategy_config 를 DB account_state → 기존 portfolio_state.js → 기본값 순으로 조회하여 보존"""
+    cfg = dict(DEFAULT_STRATEGY_CONFIG)
+    # 1) 기존 portfolio_state.js 값
+    try:
+        with open(PORTFOLIO_STATE_PATH, "r", encoding="utf-8") as f:
+            txt = f.read()
+        start, end = txt.find("{"), txt.rfind("}")
+        if start != -1 and end != -1:
+            js_cfg = json.loads(txt[start:end + 1]).get("strategy_config")
+            if isinstance(js_cfg, dict):
+                for k in cfg:
+                    if js_cfg.get(k) is not None:
+                        try:
+                            cfg[k] = _num(js_cfg[k])
+                        except (TypeError, ValueError):
+                            pass  # 잘못된 값은 무시하고 기본값/DB 값 사용
+    except (OSError, ValueError, AttributeError):
+        pass
+    # 2) DB account_state 값 (우선)
+    if conn is not None:
+        try:
+            row = conn.execute(
+                "SELECT min_trigger_gap, kospi_min_level, kospi_max_level FROM account_state WHERE account_id = 'main'"
+            ).fetchone()
+            if row:
+                for k, v in zip(("min_trigger_gap_percent", "kospi_min_level", "kospi_max_level"), row):
+                    if v is not None:
+                        try:
+                            cfg[k] = _num(v)
+                        except (TypeError, ValueError):
+                            pass
+        except sqlite3.Error:
+            pass
+    cfg["min_trigger_gap_percent"] = float(cfg["min_trigger_gap_percent"])
+    return cfg
+
 
 def get_db_connection():
     if not os.path.exists(DB_PATH):
@@ -137,23 +211,11 @@ def print_status():
     kospi = prices.get('kospi', 0)
 
     # 목표 비중 계산
-    if kospi >= 8500:
-        target_ratio, lvl = 32.5, "L6"
-    elif kospi >= 8000:
-        target_ratio, lvl = 40.0, "L5"
-    elif kospi >= 7500:
-        target_ratio, lvl = 47.5, "L4"
-    elif kospi >= 7000:
-        target_ratio, lvl = 55.0, "L3"
-    elif kospi >= 6500:
-        target_ratio, lvl = 62.5, "L2"
-    elif kospi >= 6000:
-        target_ratio, lvl = 70.0, "L1"
-    else:
-        target_ratio, lvl = 77.5, "L0"
+    lvl, target_ratio = get_target_level(kospi)
 
     gap = semi_ratio - target_ratio
-    status_str = "🚨 리밸런싱 필요" if abs(gap) >= account['min_trigger_gap'] else "🟢 정상 범위 유지"
+    trigger_gap = float(account['min_trigger_gap']) if account.get('min_trigger_gap') is not None else DEFAULT_STRATEGY_CONFIG['min_trigger_gap_percent']
+    status_str = "🚨 리밸런싱 필요" if abs(gap) >= trigger_gap else "🟢 정상 범위 유지"
 
     print("\n-------------------------------------------------------")
     print(f"💰 총 평가 자산 : {total_val:>13,} 원 (약 {total_val / 100000000:.2f} 억 원)")
@@ -339,11 +401,8 @@ def sync_legacy_files(trade_date, trade_type, note, holdings, deposit_krw, other
             "kodex_snp500_shares": 0,
             "fadu_shares": holdings.get('fadu', 0)
         },
-        "strategy_config": {
-            "min_trigger_gap_percent": 8.0,
-            "kospi_min_level": 6000,
-            "kospi_max_level": 8500
-        }
+        # 기존 설정값 보존 (DB account_state → 기존 portfolio_state.js → 기본값). 하드코딩 덮어쓰기 금지.
+        "strategy_config": load_strategy_config(conn)
     }
     atomic_write_file(PORTFOLIO_STATE_PATH, "window.PORTFOLIO_STATE_DATA = " + json.dumps(state_obj, indent=2, ensure_ascii=False) + ";\n")
     print(f"[+] Synced {os.path.basename(PORTFOLIO_STATE_PATH)}")

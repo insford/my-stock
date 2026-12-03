@@ -25,8 +25,8 @@ CREATE TABLE IF NOT EXISTS account_state (
     account_name TEXT NOT NULL,
     deposit_krw INTEGER NOT NULL,
     min_trigger_gap REAL DEFAULT 8.0,
-    kospi_min_level REAL DEFAULT 6000.0,
-    kospi_max_level REAL DEFAULT 8500.0,
+    kospi_min_level REAL DEFAULT 4000.0,  -- 2026-12-04 매트릭스 v2 반영
+    kospi_max_level REAL DEFAULT 8000.0,  -- 2026-12-04 매트릭스 v2 반영
     updated_at TEXT NOT NULL
 );
 
@@ -113,6 +113,7 @@ WHERE m.date = (SELECT MAX(date) FROM market_history WHERE code = h.code)
 
 ### 2. 작업 항목
 - [ ] **Timeline Engine**: 일자별 반도체 비중 추이 및 밴드 이탈 여부 자동 계산 쿼리/로직 구현
+  - *메모 (2026-12-04)*: 목표 비중은 매트릭스 v2(KOSPI 4,000~8,000 / 반도체 30~70% 10단계 L0~L9) 기준으로 산출하고, 레벨 전환 쿨다운(하향 전환 당일 매수 방향 신호 보류, 1영업일)과 급락 서킷브레이커(-5.0%)를 타임라인 신호 판정에 반영해야 함. 매트릭스 선정 시 5년(2021-12~2026-12) 백테스트가 별도로 수행됨.
 - [ ] **Visual Chart**: 차트 툴팁 및 타임라인에 과거 리밸런싱 신호 발생 일자 강조 표시
 
 ---
@@ -127,4 +128,4 @@ WHERE m.date = (SELECT MAX(date) FROM market_history WHERE code = h.code)
 - [ ] **Table Density Toggle**: 데스크톱/모바일 요약 뷰 간 간결한 테이블 밀도 조절
 
 ---
-*최종 갱신일: 2026-08-28*
+*최종 갱신일: 2026-12-04*

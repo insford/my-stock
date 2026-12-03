@@ -26,7 +26,7 @@ This file is the **Single Source of Truth (SSOT)** for this project, used by bot
 
 ### 🏢 사내 시니어 8인 전문 에이전트 팀 ([AGENT_TEAM_GUIDE.md](./AGENT_TEAM_GUIDE.md))
 * **👑 `stock_lead_kang` (강태석 43세, Chief Portfolio Officer / 스톡맨):** 총괄 오케스트레이션, Jake 단일 소통 창구, 리밸런싱 최종 승인.
-* **📈 `stock_quant_song` (송민혁 38세, Senior Quant Strategist):** KOSPI 6000~8500 매트릭스, ±8%p 갭 알고리즘, 백테스팅 및 델타 주문 산출.
+* **📈 `stock_quant_song` (송민혁 38세, Senior Quant Strategist):** KOSPI 4,000~8,000 L0~L9 10단 매트릭스(반도체 30~70%), ±8%p 갭 알고리즘, 백테스팅 및 델타 주문 산출.
 * **🔬 `stock_equity_jeong` (정다은 36세, Senior Tech & Semi Analyst):** 삼성전자·SK하이닉스 HBM/DRAM 사이클, 외인/기관 수급, 55:45 배분 적정성 분석.
 * **🌐 `stock_macro_ahn` (안유리 34세, Senior Macro & Multi-Asset Strategist):** 미국 연준 금리, 환율(SOFR), 금현물, 미국30년국채, S&P500 5대 헤지 자산 최적화.
 * **🛡️ `stock_risk_yoon` (윤서진 37세, Senior Risk & Tax Compliance Officer):** 계좌 MDD 통제, 배당소득세(15.4%), 미래에셋증권 매매 수수료 최적화.
@@ -35,9 +35,9 @@ This file is the **Single Source of Truth (SSOT)** for this project, used by bot
 * **⚙️ `stock_data_han` (한예슬 35세, Senior Data & Database Engineer):** Python `update_prices.py`/`update_history.py`, SQLite WASM DB, GitHub Actions.
 
 ### 👥 8대 시장 국면 및 투자자 페르소나 ([PERSONA.md](./PERSONA.md))
-1. **🧊 박한결 (45세, 자산보존):** KOSPI 폭락장 MDD $\le 15\%$ 방어, 안전자산 버퍼 30% 이상 유지 검증.
+1. **🧊 박한결 (45세, 자산보존):** KOSPI 폭락장 MDD $\le 15\%$ 방어, 최저점(L0)에서도 기타자산 30%·순수 안전자산 버퍼(CD+SOFR+금) 19.5% 구조적 유지 검증.
 2. **🚀 이지훈 (34세, 테크 롱홀더):** 반도체 랠리 시 조기 매도 없는 상승 추세 보존(±8%p 갭 유지) 검증.
-3. **📉 김철우 (48세, 딥밸류 사냥):** L0/L1 위기 바닥에서 기타자산 털어 반도체 70~77.5% 공격 매수 실탄 검증.
+3. **📉 김철우 (48세, 딥밸류 사냥):** L0/L1 위기 바닥(KOSPI 4,500 미만)에서 기타자산 털어 반도체 65.6~70% 공격 매수 실탄 검증.
 4. **🌋 최은비 (32세, 테일리스크):** 환율 급등 및 지정학 위기 시 SOFR·금현물 환차익 방어 검증.
 5. **💵 정승호 (41세, 월배당 인컴):** 미국 30년 국채 월분배금 및 분기 배당 재투자 복리 엔진 검증.
 6. **🎯 조민서 (37세, 시스템 퀀트):** 잦은 노이즈 매매 배제(연 3~8회) 및 거래세 0%/최저 수수료 세후 수익률 검증.
@@ -53,7 +53,7 @@ This file is the **Single Source of Truth (SSOT)** for this project, used by bot
 * **Core Purpose**:
   * Tracks and manages a Korean stock portfolio centered around core semiconductor giants (**Samsung Electronics** & **SK Hynix**) and hedging/stabilizing ETF assets (**CD Rate, SOFR Dollar, US 30Y Treasury, KRX Gold, S&P 500**).
   * Automatically collects real-time/close market prices via GitHub Actions and updates data state.
-  * Calculates dynamic target weights based on a **KOSPI 6,000 ~ 8,500 Box-Range Strategy**.
+  * Calculates dynamic target weights based on a **KOSPI 4,000 ~ 8,000 Symmetric 10-Level Matrix (Semiconductor 30% ~ 70%)**.
   * Employs a **Trigger-Relaxed Rebalancing Strategy (±8.0%p Gap)** to minimize transaction noise and maximize compound returns.
 
 ---
@@ -121,7 +121,7 @@ my-stock/
 │   │   ├── portfolio_state.js             # [User-maintained] Current stock shares & deposits
 │   │   └── portfolio_state_history_2026.js# [User-maintained] Historical portfolio records
 │   ├── 시장데이터_히스토리_수집_계획서.md     # SQLite-WASM history collection specification
-│   ├── 국내주식_리밸런싱_전략.md             # Detailed KOSPI 6,000~8,500 matrix strategy guide
+│   ├── 국내주식_리밸런싱_전략.md             # Detailed KOSPI 4,000~8,000 L0~L9 (30~70%) matrix strategy guide
 │   ├── 국내주식_리밸런싱_종목선택.md         # Selected asset breakdown and ETF analysis
 │   ├── 매매일지.md                          # Plaintext trading execution journal
 │   └── 포트폴리오_2026-07-31.md             # Initial portfolio snapshot & diagnostic report
@@ -169,8 +169,8 @@ window.PORTFOLIO_STATE_DATA = {
   },
   "strategy_config": {
     "min_trigger_gap_percent": 8.0, // Threshold gap (|current% - target%|) to trigger rebalancing
-    "kospi_min_level": 6000,
-    "kospi_max_level": 8500
+    "kospi_min_level": 4000,
+    "kospi_max_level": 8000
   }
 };
 ```
@@ -201,23 +201,31 @@ Chronological array `window.PORTFOLIO_STATE_HISTORY_2026` of past execution date
 
 ## 6. Core Business Logic & Algorithms
 
-### 6.1. KOSPI Dynamic Matrix (Level L0 ~ L8)
+### 6.1. KOSPI Dynamic Matrix (Level L0 ~ L9)
 
-> **개정 이력 (2026-11-23)**: 2026년 11월 KOSPI가 6,000 미만 구간을 한 달 만에 약 -22%(6,035→4,708) 관통하는 것이 실측되어, 기존 `<6,000` 단일 L0 구간의 해상도 부족이 확인됨. 팀 교차검증(퀀트 송민혁/리스크 윤서진/반도체 정다은) 결과에 따라 **5,000 미만 구간을 L0~L2로 추가 세분화**하고, 최대 반도체 목표 비중은 리스크팀 권고를 받아들여 **기존 77.5%를 그대로 유지(상향 없음)**하기로 결정. 대신 §6.3의 3대 안전장치를 신설하여 심층 위기 구간의 추가 리스크를 매트릭스 숫자가 아닌 운영 규칙으로 통제함.
+> **개정 이력 (2026-12-04, 현행 v2)**: Jake 확정, 팀 교차검증(퀀트·리스크·반도체·매크로·데이터). 기존 매트릭스의 상·하단 비대칭과 하단 77.5% 캡(L0~L2 동일 비중으로 해상도 소실)을 폐지하고, **KOSPI 4,000~8,000 구간을 500pt 경계 10단계(L0~L9)로 재편, 반도체 목표 30~70%를 중앙(6,000) 기준 완전 대칭으로 배분**(단계당 40/9 ≈ 4.44%p, L(i) + L(9-i) = 100%). 동시에 §6.3 안전장치를 개정(버퍼 플로어 폐지, 쿨다운 1영업일·전 레벨 적용, 서킷브레이커 유지).
+> * **매트릭스 선택 근거**: 2021-12~2026-12 5년 백테스트에서 30-70 10단 누적 **+309.7% / MDD -32.0%** (연환산÷MDD 1.06, 신규 후보 중 최고). 2026-06-18~12-03 하락장 구간 **-20.6% / MDD -31.3%** 로 40-60(-26.1% / -34.7%), 50:50 고정(-29.1% / -37.4%), 70% 고정(-35.8% / -46.4%) 대비 우위.
+> * **안전장치 근거**: 레벨 경계 ±200pt × 시작일 0~4주 25개 변형 평균에서 쿨다운 1일 + 서킷 -5%가 쿨다운 3일 대비 수익 **+322.5% vs +305.7%**, MDD **-30.2% vs -31.9%**, 5년 매매 **20.1회 vs 17.4회**.
+>
+> *구버전 이력 (2026-11-23, 폐기)*: 2026년 11월 KOSPI 급락(6,035→4,708, 약 -22%)을 계기로 하단을 세분화하되 반도체 최대 비중을 77.5%로 캡 고정하고 버퍼 플로어·3영업일 쿨다운을 신설했던 이전 판. 2026-12-04 v2 개정으로 대체됨.
 
-The strategy shifts weights between Semiconductor giants (Samsung + SK Hynix) and Other Assets based on KOSPI index levels:
+The strategy shifts weights between Semiconductor giants (Samsung + SK Hynix) and Other Assets based on KOSPI index levels (boundaries are lower-inclusive, e.g. exactly 8,000 → L9, 5,500 → L4):
 
 | Level | KOSPI Range | Market Regime | Semiconductor Target | Other Assets Target | Key Action |
 | :---: | :--- | :---: | :---: | :---: | :--- |
-| **L8** | $\ge 8,000$ | Overheated Top | **32.5%** | **67.5%** | Lock in gains; secure maximum defensive buffer & cash |
-| **L7** | $7,500 \sim 8,000$ | Upper Bull | **40.0%** | **60.0%** | Partial profit taking (execute only when gap $\ge 8\%p$) |
-| **L6** | $7,000 \sim 7,500$ | Moderate Upper | **47.5%** | **52.5%** | Gradual upward adjustment |
-| **L5** | $6,500 \sim 7,000$ | Neutral / Pivot | **55.0%** | **45.0%** | Baseline equilibrium (minimize trading) |
-| **L4** | $6,000 \sim 6,500$ | Lower Bounce | **62.5%** | **37.5%** | Sell other assets $\rightarrow$ accumulate semiconductors |
-| **L3** | $5,500 \sim 6,000$ | Undervalued | **70.0%** | **30.0%** | Aggressive low-cost semiconductor accumulation |
-| **L2** | $5,000 \sim 5,500$ | Deep Value | **77.5%** | **22.5%** | Maximum allocation reached (cap) |
-| **L1** | $4,500 \sim 5,000$ | Crisis Zone | **77.5%** (capped) | **22.5%** | Maintain cap; see §6.3 Buffer Floor Override |
-| **L0** | $< 4,500$ | Extreme Crisis Bottom | **77.5%** (capped) | **22.5%** | Maintain cap; see §6.3 Buffer Floor Override |
+| **L9** | $\ge 8,000$ | Overheated Top (과열 고점) | **30.0%** | **70.0%** | Lock in gains; secure maximum defensive buffer & cash |
+| **L8** | $7,500 \sim 8,000$ | Upper Bull (상단 강세) | **34.4%** | **65.6%** | Partial profit taking (execute only when gap $\ge 8\%p$) |
+| **L7** | $7,000 \sim 7,500$ | Moderate Upper (완만한 상단) | **38.9%** | **61.1%** | Gradual semiconductor trimming |
+| **L6** | $6,500 \sim 7,000$ | Upper Neutral (중립 상단) | **43.3%** | **56.7%** | Near-equilibrium; minimize trading |
+| **L5** | $6,000 \sim 6,500$ | Lower Neutral (중립 하단) | **47.8%** | **52.2%** | Near-equilibrium; minimize trading |
+| **L4** | $5,500 \sim 6,000$ | Lower Bounce (하단 반등) | **52.2%** | **47.8%** | Sell other assets $\rightarrow$ accumulate semiconductors |
+| **L3** | $5,000 \sim 5,500$ | Undervalued (저평가) | **56.7%** | **43.3%** | Low-cost semiconductor accumulation |
+| **L2** | $4,500 \sim 5,000$ | Deep Value (딥밸류) | **61.1%** | **38.9%** | Aggressive semiconductor accumulation |
+| **L1** | $4,000 \sim 4,500$ | Crisis Zone (위기) | **65.6%** | **34.4%** | Aggressive semiconductor accumulation |
+| **L0** | $< 4,000$ | Extreme Crisis Bottom (극단 위기 바닥) | **70.0%** | **30.0%** | Maximum allocation; pure buffer (CD+SOFR+Gold) still 19.5% |
+
+* **대칭 구조**: 중앙 6,000을 50% 경계로 상·하단 완전 대칭이며, 별도의 중립(50%) 레벨은 두지 않습니다. 상한 70% / 하한 30% 외의 별도 캡은 없습니다.
+* **코드 상수 정합성**: 위 표의 소수 첫째 자리 값이 SSOT이며, 코드 상수도 이 값을 그대로 사용합니다.
 
 ### 6.2. Trigger-Relaxed Rebalancing Rule ($\pm 8.0\%p$)
 
@@ -244,16 +252,18 @@ The strategy shifts weights between Semiconductor giants (Samsung + SK Hynix) an
      * ACE KRX금현물 (`411060`): **20%** (Physical gold hedge)
      * TIGER 미국S&P500 (`360750`): **15%** (US Broad market growth)
 
-### 6.3. Deep-Crisis Safety Overrides (신설 2026-11-23, 리스크팀 윤서진 권고 반영)
+### 6.3. Safety Overrides (전 레벨 공통 운영 규칙, 개정 2026-12-04 / 최초 신설 2026-11-23)
 
-L0~L2 구간(KOSPI < 5,500, 반도체 목표 77.5% 캡 도달 구간)에서는 아래 3개 운영 규칙이 §6.1/§6.2의 매트릭스·트리거 연산보다 **우선 적용**됩니다. 2026-11-23 "패닉셀" 사례(트리거 신호와 반대 방향으로 반도체를 대량 매도한 사건) 재발 방지를 위해 신설되었습니다.
+아래 운영 규칙은 **모든 레벨(L0~L9)에서** §6.1/§6.2의 매트릭스·트리거 연산보다 **우선 적용**됩니다. 2026-11-23 "패닉셀" 사례(트리거 신호와 반대 방향으로 반도체를 대량 매도한 사건) 재발 방지를 위해 신설되었으며, 2026-12-04 v2 매트릭스 도입과 함께 개정되었습니다.
 
-1. **버퍼 플로어 오버라이드 (Buffer Floor Override)**:
-   * "진짜 안전자산 버퍼" = (KODEX CD금리액티브 + TIGER 미국달러SOFR금리액티브 + ACE KRX금현물) ÷ Total Account Value
-   * 이 버퍼가 **20% 미만**이면, §6.1 매트릭스가 지시하는 반도체 목표 비중과 무관하게 **반도체 신규 매수를 보류**하고 버퍼 자산(CD/SOFR/금현물) 복원을 우선 실행합니다.
-2. **레벨 전환 쿨다운 (Level Transition Cooldown)**:
-   * KOSPI가 레벨 경계를 하향 통과(예: L3→L2)하여 트리거가 새로 발동하더라도, **발동일로부터 3영업일간은 해당 신호에 따른 매매를 집행하지 않습니다.** 단기 패닉성 추격매도/매수를 방지하기 위함입니다.
-3. **급락 서킷브레이커 (Crash Circuit Breaker)**:
+1. ~~**버퍼 플로어 오버라이드 (Buffer Floor Override)**~~ — **폐지 (2026-12-04)**:
+   * 구 규칙: 순수 안전자산 버퍼(CD+SOFR+금현물) < 20%이면 반도체 신규 매수 보류.
+   * **폐지 사유**: 30~70% 매트릭스는 최저점 L0(반도체 70%)에서도 기타자산 30% × 순수 버퍼 비율 65%(CD 25 + SOFR 20 + 금 20) = **순수 버퍼 19.5%를 구조적으로 확보**하므로, 별도 오버라이드 없이 매트릭스 자체가 버퍼를 보장합니다. 코드·문서에서 완전히 제거합니다.
+2. **레벨 전환 쿨다운 (Level Transition Cooldown) — 1영업일, 전 레벨 적용**:
+   * KOSPI가 레벨 경계를 **하향 통과**한 날(전환일) 당일에는, 그 전환으로 생긴 **매수 방향 신호(Gap < 0, 즉 현재 반도체 비중 < 목표)** 리밸런싱을 집행하지 않고 **다음 영업일 종가로 재평가**합니다.
+   * **상향 전환에는 적용하지 않습니다.** (구 3영업일 → 1영업일로 단축, 적용 범위 L0~L2 → 전 레벨로 확대)
+   * 전환 판정은 **전일 종가의 레벨 대비 현재 KOSPI 레벨**로 합니다(기기별 저장 상태에 의존하지 않음). 서킷브레이커의 전일 대비 등락률도 같은 전일 종가를 기준으로 계산합니다.
+3. **급락 서킷브레이커 (Crash Circuit Breaker) — 유지**:
    * 당일 KOSPI 종가 기준 전일 대비 **-5.0% 초과 급락**이 발생한 날에는, §6.2의 리밸런싱 트리거 신호 발생을 그날 하루 **일시 정지**합니다. 다음 거래일 종가로 재평가합니다.
 
 ---
