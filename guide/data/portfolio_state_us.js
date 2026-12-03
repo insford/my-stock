@@ -1,6 +1,6 @@
 window.PORTFOLIO_STATE_US_DATA = {
   "version": "2026-09-09_rebalance_v3",
-  "last_updated": "2026-12-02",
+  "last_updated": "2026-12-03",
   "account_name": "해외주식 종합_빅테크·ETF",
   "deposit_usd": 15.21,
   "holdings": [
@@ -1837,6 +1837,25 @@ window.PORTFOLIO_STATE_US_DATA = {
         "nvda": 151.72,
         "tltw": 246.48,
         "ant": 2906.28,
+        "deposit": 15.21
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "total_usd": 33775.18,
+      "fx_rate": 1320.98,
+      "total_krw": 44616337,
+      "is_trade": false,
+      "note": "일별 종가 반영 (환율: 1321.0원)",
+      "breakdown": {
+        "qqqm": 10984.0,
+        "tsla": 7204.43,
+        "spcx": 5564.4,
+        "googl": 5799.4,
+        "mu": 747.22,
+        "nvda": 147.5,
+        "tltw": 246.84,
+        "ant": 3066.18,
         "deposit": 15.21
       }
     }
