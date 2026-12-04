@@ -1,5 +1,5 @@
 window.LIVE_MARKET_DATA = {
-  "last_updated": "2026-12-04 22:31:43",
+  "last_updated": "2026-12-05 06:17:46",
   "prices": {
     "kospi": 5241.55,
     "samsung": 190900,
@@ -10,16 +10,16 @@ window.LIVE_MARKET_DATA = {
     "gold": 21565,
     "snp500": 23990,
     "us10b": 10870,
-    "usdkrw": 1314.78,
-    "tsla": 424.76,
-    "nvda": 150.57,
-    "spcx": 138.74,
-    "spacex": 138.74,
-    "googl": 291.71,
-    "mu": 761.1,
-    "qqqm": 276.83,
-    "tltw": 20.53,
-    "ant": 121.04,
-    "anthropic": 121.04
+    "usdkrw": 1317.62,
+    "tsla": 410.65,
+    "nvda": 138.81,
+    "spcx": 132.01,
+    "spacex": 132.01,
+    "googl": 285.39,
+    "mu": 727.08,
+    "qqqm": 269.52,
+    "tltw": 20.69,
+    "ant": 126.0,
+    "anthropic": 126.0
   }
 };
