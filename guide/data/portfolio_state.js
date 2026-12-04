@@ -1,16 +1,16 @@
 window.PORTFOLIO_STATE_DATA = {
-  "last_updated": "2026-11-27",
+  "last_updated": "2026-12-04",
   "account_name": "국내주식 종합_주식 리밸런싱",
   "holdings": {
     "samsung_shares": 534,
     "hynix_shares": 82,
-    "deposit_krw": 29853718,
-    "other_assets_krw": 89714030
+    "deposit_krw": 19972402,
+    "other_assets_krw": 98568345
   },
   "other_assets_detail": {
     "kodex_cd_shares": 14,
     "tiger_sofr_shares": 433,
-    "ace_us30b_shares": 2242,
+    "ace_us30b_shares": 3676,
     "ace_gold_shares": 1092,
     "tiger_snp500_shares": 400,
     "kodex_gold_shares": 0,

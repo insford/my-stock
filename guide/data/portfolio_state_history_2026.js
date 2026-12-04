@@ -818,5 +818,48 @@ window.PORTFOLIO_STATE_HISTORY_2026 = [
       "kodex_snp500_shares": 0,
       "fadu_shares": 0
     }
+  },
+  {
+    "date": "2026-12-04",
+    "note": "ACE 미국30년국채액티브(H) 추가 매수 (예수금 투입, 2,242→3,676주)",
+    "prices": {
+      "kospi": 5241.55,
+      "snp500_index": 7405.98,
+      "samsung": 190900.0,
+      "hynix": 1268000.0,
+      "cd": 1073680.0,
+      "sofr": 57885.0,
+      "us30b": 6890.0,
+      "gold": 21565.0,
+      "snp500": 23990.0,
+      "us10b": 10870.0,
+      "fadu": 34150.0,
+      "usdkrw": 1321.07,
+      "tsla": 424.76,
+      "spcx": 138.74,
+      "nvda": 150.57,
+      "googl": 291.71,
+      "mu": 761.1,
+      "qqqm": 276.83,
+      "tltw": 20.53,
+      "ant": 121.04
+    },
+    "holdings": {
+      "samsung_shares": 534,
+      "hynix_shares": 82,
+      "deposit_krw": 19972402,
+      "other_assets_krw": 98568345
+    },
+    "other_assets_detail": {
+      "kodex_cd_shares": 14,
+      "tiger_sofr_shares": 433,
+      "ace_us30b_shares": 3676,
+      "ace_gold_shares": 1092,
+      "tiger_snp500_shares": 400,
+      "kodex_gold_shares": 0,
+      "kodex_us10b_shares": 0,
+      "kodex_snp500_shares": 0,
+      "fadu_shares": 0
+    }
   }
 ];
