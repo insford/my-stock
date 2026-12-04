@@ -5,6 +5,15 @@
 
 ---
 
+## [v1.4.1] - 2026-12-04
+
+### 📐 Strategy — 매트릭스 v2.1 (레벨 경계 +500pt 상향)
+* KOSPI 경계를 한 단계 올려 **4,500~8,500**으로 조정 (L9 ≥ 8,500 … L0 < 4,500). 비중 30~70%, 10단계, 대칭 구조, 안전장치(쿨다운 1일·서킷 -5%)는 동일. 중앙 50% 경계 6,000 → 6,500.
+* 근거: 5년 백테스트(쿨다운 1일 + 서킷 -5%, 총수익 기준) +355.6% / MDD -31.2% / 20회 (v2 4,000~8,000: +339.8% / -29.0% / 18회). 중앙이 실측 중앙값(약 6,690)에 근접.
+* 동기화: `index.html`(`KOSPI_LEVEL_MATRIX`), `trade_logger.py`, `migrate_to_sqlite.py`·`update_history.py` DDL 기본값(4500/8500), `portfolio_state.js`·`market_history.db` `account_state`, 문서(`AGENTS.md`, 전략 가이드, `README.md`, `AGENT_TEAM_GUIDE.md`, `PERSONA.md`, `DB_SCHEMA.md`, `BACKLOG.md`).
+
+---
+
 ## [v1.4.0] - 2026-12-04
 
 ### 📐 Strategy — 리밸런싱 매트릭스 v2 (대칭 30~70% 10단계, 캡 폐지)

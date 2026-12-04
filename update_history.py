@@ -61,8 +61,8 @@ def init_database(conn):
             account_name TEXT NOT NULL,
             deposit_krw INTEGER NOT NULL,
             min_trigger_gap REAL DEFAULT 8.0,
-            kospi_min_level REAL DEFAULT 4000.0,
-            kospi_max_level REAL DEFAULT 8000.0,
+            kospi_min_level REAL DEFAULT 4500.0,
+            kospi_max_level REAL DEFAULT 8500.0,
             updated_at TEXT NOT NULL
         )
     """)

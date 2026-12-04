@@ -52,23 +52,23 @@ ASSET_NAMES = {
 # KOSPI 레벨별 반도체 목표 비중 매트릭스 v2 (2026-12-04 Jake 확정, AGENTS.md §6.1 SSOT)
 # (하한 KOSPI 포함, 레벨, 반도체 목표 %) — 내림차순. 30~70% 10단계, 500pt 경계, 대칭, 캡 없음.
 KOSPI_LEVEL_MATRIX = [
-    (8000, "L9", 30.0),
-    (7500, "L8", 34.4),
-    (7000, "L7", 38.9),
-    (6500, "L6", 43.3),
-    (6000, "L5", 47.8),
-    (5500, "L4", 52.2),
-    (5000, "L3", 56.7),
-    (4500, "L2", 61.1),
-    (4000, "L1", 65.6),
+    (8500, "L9", 30.0),
+    (8000, "L8", 34.4),
+    (7500, "L7", 38.9),
+    (7000, "L6", 43.3),
+    (6500, "L5", 47.8),
+    (6000, "L4", 52.2),
+    (5500, "L3", 56.7),
+    (5000, "L2", 61.1),
+    (4500, "L1", 65.6),
     (float("-inf"), "L0", 70.0),
 ]
 
 # strategy_config 기본값 (DB/portfolio_state.js 에 값이 없을 때만 사용)
 DEFAULT_STRATEGY_CONFIG = {
     "min_trigger_gap_percent": 8.0,
-    "kospi_min_level": 4000,
-    "kospi_max_level": 8000,
+    "kospi_min_level": 4500,
+    "kospi_max_level": 8500,
 }
 
 
@@ -81,7 +81,7 @@ def get_target_level(kospi):
 
 
 def _num(v):
-    """정수값이면 int 로(JSON 표기 4000 유지), 아니면 float"""
+    """정수값이면 int 로(JSON 표기 4500 유지), 아니면 float"""
     f = float(v)
     return int(f) if f.is_integer() else f
 

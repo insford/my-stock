@@ -26,7 +26,7 @@ This file is the **Single Source of Truth (SSOT)** for this project, used by bot
 
 ### 🏢 사내 시니어 8인 전문 에이전트 팀 ([AGENT_TEAM_GUIDE.md](./AGENT_TEAM_GUIDE.md))
 * **👑 `stock_lead_kang` (강태석 43세, Chief Portfolio Officer / 스톡맨):** 총괄 오케스트레이션, Jake 단일 소통 창구, 리밸런싱 최종 승인.
-* **📈 `stock_quant_song` (송민혁 38세, Senior Quant Strategist):** KOSPI 4,000~8,000 L0~L9 10단 매트릭스(반도체 30~70%), ±8%p 갭 알고리즘, 백테스팅 및 델타 주문 산출.
+* **📈 `stock_quant_song` (송민혁 38세, Senior Quant Strategist):** KOSPI 4,500~8,500 L0~L9 10단 매트릭스(반도체 30~70%), ±8%p 갭 알고리즘, 백테스팅 및 델타 주문 산출.
 * **🔬 `stock_equity_jeong` (정다은 36세, Senior Tech & Semi Analyst):** 삼성전자·SK하이닉스 HBM/DRAM 사이클, 외인/기관 수급, 55:45 배분 적정성 분석.
 * **🌐 `stock_macro_ahn` (안유리 34세, Senior Macro & Multi-Asset Strategist):** 미국 연준 금리, 환율(SOFR), 금현물, 미국30년국채, S&P500 5대 헤지 자산 최적화.
 * **🛡️ `stock_risk_yoon` (윤서진 37세, Senior Risk & Tax Compliance Officer):** 계좌 MDD 통제, 배당소득세(15.4%), 미래에셋증권 매매 수수료 최적화.
@@ -37,7 +37,7 @@ This file is the **Single Source of Truth (SSOT)** for this project, used by bot
 ### 👥 8대 시장 국면 및 투자자 페르소나 ([PERSONA.md](./PERSONA.md))
 1. **🧊 박한결 (45세, 자산보존):** KOSPI 폭락장 MDD $\le 15\%$ 방어, 최저점(L0)에서도 기타자산 30%·순수 안전자산 버퍼(CD+SOFR+금) 19.5% 구조적 유지 검증.
 2. **🚀 이지훈 (34세, 테크 롱홀더):** 반도체 랠리 시 조기 매도 없는 상승 추세 보존(±8%p 갭 유지) 검증.
-3. **📉 김철우 (48세, 딥밸류 사냥):** L0/L1 위기 바닥(KOSPI 4,500 미만)에서 기타자산 털어 반도체 65.6~70% 공격 매수 실탄 검증.
+3. **📉 김철우 (48세, 딥밸류 사냥):** L0/L1 위기 바닥(KOSPI 5,000 미만)에서 기타자산 털어 반도체 65.6~70% 공격 매수 실탄 검증.
 4. **🌋 최은비 (32세, 테일리스크):** 환율 급등 및 지정학 위기 시 SOFR·금현물 환차익 방어 검증.
 5. **💵 정승호 (41세, 월배당 인컴):** 미국 30년 국채 월분배금 및 분기 배당 재투자 복리 엔진 검증.
 6. **🎯 조민서 (37세, 시스템 퀀트):** 잦은 노이즈 매매 배제(연 3~8회) 및 거래세 0%/최저 수수료 세후 수익률 검증.
@@ -53,7 +53,7 @@ This file is the **Single Source of Truth (SSOT)** for this project, used by bot
 * **Core Purpose**:
   * Tracks and manages a Korean stock portfolio centered around core semiconductor giants (**Samsung Electronics** & **SK Hynix**) and hedging/stabilizing ETF assets (**CD Rate, SOFR Dollar, US 30Y Treasury, KRX Gold, S&P 500**).
   * Automatically collects real-time/close market prices via GitHub Actions and updates data state.
-  * Calculates dynamic target weights based on a **KOSPI 4,000 ~ 8,000 Symmetric 10-Level Matrix (Semiconductor 30% ~ 70%)**.
+  * Calculates dynamic target weights based on a **KOSPI 4,500 ~ 8,500 Symmetric 10-Level Matrix (Semiconductor 30% ~ 70%)**.
   * Employs a **Trigger-Relaxed Rebalancing Strategy (±8.0%p Gap)** to minimize transaction noise and maximize compound returns.
 
 ---
@@ -121,7 +121,7 @@ my-stock/
 │   │   ├── portfolio_state.js             # [User-maintained] Current stock shares & deposits
 │   │   └── portfolio_state_history_2026.js# [User-maintained] Historical portfolio records
 │   ├── 시장데이터_히스토리_수집_계획서.md     # SQLite-WASM history collection specification
-│   ├── 국내주식_리밸런싱_전략.md             # Detailed KOSPI 4,000~8,000 L0~L9 (30~70%) matrix strategy guide
+│   ├── 국내주식_리밸런싱_전략.md             # Detailed KOSPI 4,500~8,500 L0~L9 (30~70%) matrix strategy guide
 │   ├── 국내주식_리밸런싱_종목선택.md         # Selected asset breakdown and ETF analysis
 │   ├── 매매일지.md                          # Plaintext trading execution journal
 │   └── 포트폴리오_2026-07-31.md             # Initial portfolio snapshot & diagnostic report
@@ -169,8 +169,8 @@ window.PORTFOLIO_STATE_DATA = {
   },
   "strategy_config": {
     "min_trigger_gap_percent": 8.0, // Threshold gap (|current% - target%|) to trigger rebalancing
-    "kospi_min_level": 4000,
-    "kospi_max_level": 8000
+    "kospi_min_level": 4500,
+    "kospi_max_level": 8500
   }
 };
 ```
@@ -203,28 +203,30 @@ Chronological array `window.PORTFOLIO_STATE_HISTORY_2026` of past execution date
 
 ### 6.1. KOSPI Dynamic Matrix (Level L0 ~ L9)
 
-> **개정 이력 (2026-12-04, 현행 v2)**: Jake 확정, 팀 교차검증(퀀트·리스크·반도체·매크로·데이터). 기존 매트릭스의 상·하단 비대칭과 하단 77.5% 캡(L0~L2 동일 비중으로 해상도 소실)을 폐지하고, **KOSPI 4,000~8,000 구간을 500pt 경계 10단계(L0~L9)로 재편, 반도체 목표 30~70%를 중앙(6,000) 기준 완전 대칭으로 배분**(단계당 40/9 ≈ 4.44%p, L(i) + L(9-i) = 100%). 동시에 §6.3 안전장치를 개정(버퍼 플로어 폐지, 쿨다운 1영업일·전 레벨 적용, 서킷브레이커 유지).
-> * **매트릭스 선택 근거**: 2021-12~2026-12 5년 백테스트에서 30-70 10단 누적 **+309.7% / MDD -32.0%** (연환산÷MDD 1.06, 신규 후보 중 최고). 2026-06-18~12-03 하락장 구간 **-20.6% / MDD -31.3%** 로 40-60(-26.1% / -34.7%), 50:50 고정(-29.1% / -37.4%), 70% 고정(-35.8% / -46.4%) 대비 우위.
+> **개정 이력 (2026-12-04, v2.1 현행)**: **v2.1 경계 상향 (2026-12-04, Jake 지시)**: 레벨 경계를 한 단계(+500pt) 올려 **KOSPI 4,500~8,500**으로 조정(비중 30~70%·10단계·대칭 구조는 동일, 중앙 50% 경계 6,000 → **6,500**). 중앙이 실측 중앙값(2026-06~12, 약 6,690)에 가까워지고 6월 고점(9,114) 구간까지 단계적으로 덜어냅니다. 동일 조건(쿨다운 1일 + 서킷 -5%, 총수익 기준) 5년 백테스트: **+355.6% / MDD -31.2% / 20회** (v2 4,000~8,000: +339.8% / -29.0% / 18회), 2026-06-18 이후 하락장 **-20.0% / MDD -31.3%** (v2: -17.7% / -28.6%) — 수익은 높고 낙폭은 2%p 내외 깊어지는 트레이드오프.
+>
+> **개정 이력 (2026-12-04, v2)**: Jake 확정, 팀 교차검증(퀀트·리스크·반도체·매크로·데이터). 기존 매트릭스의 상·하단 비대칭과 하단 77.5% 캡(L0~L2 동일 비중으로 해상도 소실)을 폐지하고, **KOSPI 4,000~8,000 구간(v2.1에서 4,500~8,500으로 상향)을 500pt 경계 10단계(L0~L9)로 재편, 반도체 목표 30~70%를 중앙 기준 완전 대칭으로 배분**(단계당 40/9 ≈ 4.44%p, L(i) + L(9-i) = 100%). 동시에 §6.3 안전장치를 개정(버퍼 플로어 폐지, 쿨다운 1영업일·전 레벨 적용, 서킷브레이커 유지).
+> * **매트릭스 선택 근거**: 2021-12~2026-12 5년 백테스트(v2 4,000~8,000 기준, 쿨다운 3일)에서 30-70 10단 누적 **+309.7% / MDD -32.0%** (연환산÷MDD 1.06, 신규 후보 중 최고). 2026-06-18~12-03 하락장 구간 **-20.6% / MDD -31.3%** 로 40-60(-26.1% / -34.7%), 50:50 고정(-29.1% / -37.4%), 70% 고정(-35.8% / -46.4%) 대비 우위.
 > * **안전장치 근거**: 레벨 경계 ±200pt × 시작일 0~4주 25개 변형 평균에서 쿨다운 1일 + 서킷 -5%가 쿨다운 3일 대비 수익 **+322.5% vs +305.7%**, MDD **-30.2% vs -31.9%**, 5년 매매 **20.1회 vs 17.4회**.
 >
 > *구버전 이력 (2026-11-23, 폐기)*: 2026년 11월 KOSPI 급락(6,035→4,708, 약 -22%)을 계기로 하단을 세분화하되 반도체 최대 비중을 77.5%로 캡 고정하고 버퍼 플로어·3영업일 쿨다운을 신설했던 이전 판. 2026-12-04 v2 개정으로 대체됨.
 
-The strategy shifts weights between Semiconductor giants (Samsung + SK Hynix) and Other Assets based on KOSPI index levels (boundaries are lower-inclusive, e.g. exactly 8,000 → L9, 5,500 → L4):
+The strategy shifts weights between Semiconductor giants (Samsung + SK Hynix) and Other Assets based on KOSPI index levels (boundaries are lower-inclusive, e.g. exactly 8,500 → L9, 6,000 → L4):
 
 | Level | KOSPI Range | Market Regime | Semiconductor Target | Other Assets Target | Key Action |
 | :---: | :--- | :---: | :---: | :---: | :--- |
-| **L9** | $\ge 8,000$ | Overheated Top (과열 고점) | **30.0%** | **70.0%** | Lock in gains; secure maximum defensive buffer & cash |
-| **L8** | $7,500 \sim 8,000$ | Upper Bull (상단 강세) | **34.4%** | **65.6%** | Partial profit taking (execute only when gap $\ge 8\%p$) |
-| **L7** | $7,000 \sim 7,500$ | Moderate Upper (완만한 상단) | **38.9%** | **61.1%** | Gradual semiconductor trimming |
-| **L6** | $6,500 \sim 7,000$ | Upper Neutral (중립 상단) | **43.3%** | **56.7%** | Near-equilibrium; minimize trading |
-| **L5** | $6,000 \sim 6,500$ | Lower Neutral (중립 하단) | **47.8%** | **52.2%** | Near-equilibrium; minimize trading |
-| **L4** | $5,500 \sim 6,000$ | Lower Bounce (하단 반등) | **52.2%** | **47.8%** | Sell other assets $\rightarrow$ accumulate semiconductors |
-| **L3** | $5,000 \sim 5,500$ | Undervalued (저평가) | **56.7%** | **43.3%** | Low-cost semiconductor accumulation |
-| **L2** | $4,500 \sim 5,000$ | Deep Value (딥밸류) | **61.1%** | **38.9%** | Aggressive semiconductor accumulation |
-| **L1** | $4,000 \sim 4,500$ | Crisis Zone (위기) | **65.6%** | **34.4%** | Aggressive semiconductor accumulation |
-| **L0** | $< 4,000$ | Extreme Crisis Bottom (극단 위기 바닥) | **70.0%** | **30.0%** | Maximum allocation; pure buffer (CD+SOFR+Gold) still 19.5% |
+| **L9** | $\ge 8,500$ | Overheated Top (과열 고점) | **30.0%** | **70.0%** | Lock in gains; secure maximum defensive buffer & cash |
+| **L8** | $8,000 \sim 8,500$ | Upper Bull (상단 강세) | **34.4%** | **65.6%** | Partial profit taking (execute only when gap $\ge 8\%p$) |
+| **L7** | $7,500 \sim 8,000$ | Moderate Upper (완만한 상단) | **38.9%** | **61.1%** | Gradual semiconductor trimming |
+| **L6** | $7,000 \sim 7,500$ | Upper Neutral (중립 상단) | **43.3%** | **56.7%** | Near-equilibrium; minimize trading |
+| **L5** | $6,500 \sim 7,000$ | Lower Neutral (중립 하단) | **47.8%** | **52.2%** | Near-equilibrium; minimize trading |
+| **L4** | $6,000 \sim 6,500$ | Lower Bounce (하단 반등) | **52.2%** | **47.8%** | Sell other assets $\rightarrow$ accumulate semiconductors |
+| **L3** | $5,500 \sim 6,000$ | Undervalued (저평가) | **56.7%** | **43.3%** | Low-cost semiconductor accumulation |
+| **L2** | $5,000 \sim 5,500$ | Deep Value (딥밸류) | **61.1%** | **38.9%** | Aggressive semiconductor accumulation |
+| **L1** | $4,500 \sim 5,000$ | Crisis Zone (위기) | **65.6%** | **34.4%** | Aggressive semiconductor accumulation |
+| **L0** | $< 4,500$ | Extreme Crisis Bottom (극단 위기 바닥) | **70.0%** | **30.0%** | Maximum allocation; pure buffer (CD+SOFR+Gold) still 19.5% |
 
-* **대칭 구조**: 중앙 6,000을 50% 경계로 상·하단 완전 대칭이며, 별도의 중립(50%) 레벨은 두지 않습니다. 상한 70% / 하한 30% 외의 별도 캡은 없습니다.
+* **대칭 구조**: 중앙 6,500을 50% 경계로 상·하단 완전 대칭이며, 별도의 중립(50%) 레벨은 두지 않습니다. 상한 70% / 하한 30% 외의 별도 캡은 없습니다.
 * **코드 상수 정합성**: 위 표의 소수 첫째 자리 값이 SSOT이며, 코드 상수도 이 값을 그대로 사용합니다.
 
 ### 6.2. Trigger-Relaxed Rebalancing Rule ($\pm 8.0\%p$)

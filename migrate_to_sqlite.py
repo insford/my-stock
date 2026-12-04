@@ -28,8 +28,8 @@ def init_portfolio_tables(conn):
             account_name TEXT NOT NULL,
             deposit_krw INTEGER NOT NULL,
             min_trigger_gap REAL DEFAULT 8.0,
-            kospi_min_level REAL DEFAULT 4000.0,
-            kospi_max_level REAL DEFAULT 8000.0,
+            kospi_min_level REAL DEFAULT 4500.0,
+            kospi_max_level REAL DEFAULT 8500.0,
             updated_at TEXT NOT NULL
         )
     """)
@@ -125,8 +125,8 @@ def migrate():
 
             deposit_krw = holdings.get("deposit_krw", 0)
             min_trigger_gap = strategy_config.get("min_trigger_gap_percent", 8.0)
-            kospi_min_level = strategy_config.get("kospi_min_level", 4000.0)
-            kospi_max_level = strategy_config.get("kospi_max_level", 8000.0)
+            kospi_min_level = strategy_config.get("kospi_min_level", 4500.0)
+            kospi_max_level = strategy_config.get("kospi_max_level", 8500.0)
 
             # account_state upsert
             cursor.execute("""

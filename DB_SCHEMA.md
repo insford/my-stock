@@ -29,8 +29,8 @@ erDiagram
         TEXT account_name "계좌명"
         INTEGER deposit_krw "예수금 (KRW)"
         REAL min_trigger_gap "리밸런싱 트리거 기준 (%p)"
-        REAL kospi_min_level "전략 밴드 하단 레벨 (DEFAULT: 4000)"
-        REAL kospi_max_level "전략 밴드 상단 레벨 (DEFAULT: 8000)"
+        REAL kospi_min_level "전략 밴드 하단 레벨 (DEFAULT: 4500)"
+        REAL kospi_max_level "전략 밴드 상단 레벨 (DEFAULT: 8500)"
         TEXT updated_at "최종 갱신 일자 (YYYY-MM-DD)"
     }
 
@@ -106,7 +106,7 @@ erDiagram
 ### 3.1. `account_state` (계좌 및 전략 설정 테이블)
 계좌 기본 정보, 예수금 잔액 및 박스권 전략 설정 파라미터를 보관합니다.
 
-> **2026-12-04 개정**: 리밸런싱 매트릭스 v2(KOSPI 4,000~8,000 / 반도체 30~70% 10단계 L0~L9) 확정에 따라 `kospi_min_level`/`kospi_max_level` 기본값을 **4000/8000**으로 변경했습니다(값만 변경, 컬럼 구조 변경 없음). 레벨별 목표 비중은 [README.md](./README.md#-핵심-전략-요약-kospi-4000--8000-완화형-매트릭스-v2) 및 [AGENTS.md](./AGENTS.md) §6.1을 참조하십시오.
+> **2026-12-04 개정**: 리밸런싱 매트릭스 v2(KOSPI 4,500~8,500 / 반도체 30~70% 10단계 L0~L9) 확정에 따라 `kospi_min_level`/`kospi_max_level` 기본값을 **4500/8500**(v2.1, 최초 v2는 4000/8000)으로 변경했습니다(값만 변경, 컬럼 구조 변경 없음). 레벨별 목표 비중은 [README.md](./README.md#-핵심-전략-요약-kospi-4500--8500-완화형-매트릭스-v2) 및 [AGENTS.md](./AGENTS.md) §6.1을 참조하십시오.
 
 #### DDL
 ```sql
@@ -115,8 +115,8 @@ CREATE TABLE IF NOT EXISTS account_state (
     account_name TEXT NOT NULL,           -- 계좌명
     deposit_krw INTEGER NOT NULL,         -- 현금 예수금 (KRW)
     min_trigger_gap REAL DEFAULT 8.0,     -- 리밸런싱 트리거 Gap (±8.0%p)
-    kospi_min_level REAL DEFAULT 4000.0,  -- 전략 밴드 최저치 (L0/L1 경계, 반도체 목표 70.0% 바닥)
-    kospi_max_level REAL DEFAULT 8000.0,  -- 전략 밴드 최고치 (L8/L9 경계, 반도체 목표 30.0% 천장)
+    kospi_min_level REAL DEFAULT 4500.0,  -- 전략 밴드 최저치 (L0/L1 경계, 반도체 목표 70.0% 바닥)
+    kospi_max_level REAL DEFAULT 8500.0,  -- 전략 밴드 최고치 (L8/L9 경계, 반도체 목표 30.0% 천장)
     updated_at TEXT NOT NULL              -- 최종 갱신 일자 (YYYY-MM-DD)
 );
 ```

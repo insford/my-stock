@@ -2095,23 +2095,23 @@
 
     // ==========================================
     // KOSPI Level Matrix v2 (AGENTS.md §6.1, 2026-12-04 Jake 확정) — 단일 원본 상수
-    // 반도체 목표 30~70% 10단계, KOSPI 4,000~8,000 500pt 경계(하한 포함), 6,000 기준 상·하단 대칭.
+    // 반도체 목표 30~70% 10단계, KOSPI 4,500~8,500 500pt 경계(하한 포함), 6,500 기준 상·하단 대칭. (2026-12-04 v2.1: 경계 +500pt 상향)
     // getTargetRatio(), LEVEL_ORDER, 레벨 매트릭스 DOM, 헤더 범위 문구는 모두 이 배열에서 파생됩니다.
     // ==========================================
     const KOSPI_LEVEL_MATRIX = [
-      { lvl: "L9", min: 8000, semi: 30.0, regime: "Overheated Top", regimeKo: "과열 고점" },
-      { lvl: "L8", min: 7500, semi: 34.4, regime: "Upper Bull", regimeKo: "상단 강세" },
-      { lvl: "L7", min: 7000, semi: 38.9, regime: "Moderate Upper", regimeKo: "완만한 상단" },
-      { lvl: "L6", min: 6500, semi: 43.3, regime: "Upper Neutral", regimeKo: "중립 상단" },
-      { lvl: "L5", min: 6000, semi: 47.8, regime: "Lower Neutral", regimeKo: "중립 하단" },
-      { lvl: "L4", min: 5500, semi: 52.2, regime: "Lower Bounce", regimeKo: "하단 반등" },
-      { lvl: "L3", min: 5000, semi: 56.7, regime: "Undervalued", regimeKo: "저평가" },
-      { lvl: "L2", min: 4500, semi: 61.1, regime: "Deep Value", regimeKo: "딥밸류" },
-      { lvl: "L1", min: 4000, semi: 65.6, regime: "Crisis Zone", regimeKo: "위기" },
+      { lvl: "L9", min: 8500, semi: 30.0, regime: "Overheated Top", regimeKo: "과열 고점" },
+      { lvl: "L8", min: 8000, semi: 34.4, regime: "Upper Bull", regimeKo: "상단 강세" },
+      { lvl: "L7", min: 7500, semi: 38.9, regime: "Moderate Upper", regimeKo: "완만한 상단" },
+      { lvl: "L6", min: 7000, semi: 43.3, regime: "Upper Neutral", regimeKo: "중립 상단" },
+      { lvl: "L5", min: 6500, semi: 47.8, regime: "Lower Neutral", regimeKo: "중립 하단" },
+      { lvl: "L4", min: 6000, semi: 52.2, regime: "Lower Bounce", regimeKo: "하단 반등" },
+      { lvl: "L3", min: 5500, semi: 56.7, regime: "Undervalued", regimeKo: "저평가" },
+      { lvl: "L2", min: 5000, semi: 61.1, regime: "Deep Value", regimeKo: "딥밸류" },
+      { lvl: "L1", min: 4500, semi: 65.6, regime: "Crisis Zone", regimeKo: "위기" },
       { lvl: "L0", min: -Infinity, semi: 70.0, regime: "Extreme Crisis Bottom", regimeKo: "극단 위기 바닥" }
     ]; // 높은 레벨 → 낮은 레벨 순(첫 매칭이 해당 구간)
-    const KOSPI_MATRIX_MIN_LEVEL = KOSPI_LEVEL_MATRIX[KOSPI_LEVEL_MATRIX.length - 2].min; // 4,000
-    const KOSPI_MATRIX_MAX_LEVEL = KOSPI_LEVEL_MATRIX[0].min;                              // 8,000
+    const KOSPI_MATRIX_MIN_LEVEL = KOSPI_LEVEL_MATRIX[KOSPI_LEVEL_MATRIX.length - 2].min; // 4,500
+    const KOSPI_MATRIX_MAX_LEVEL = KOSPI_LEVEL_MATRIX[0].min;                              // 8,500
     // 레벨 번호(0=최저) — 하향/상향 전환 판정용
     const LEVEL_ORDER = Object.freeze(Object.fromEntries(
       KOSPI_LEVEL_MATRIX.map((row, idx) => [row.lvl, KOSPI_LEVEL_MATRIX.length - 1 - idx])
@@ -3347,7 +3347,7 @@
     // Strategy Logic
     // ==========================================
     // KOSPI 지수 → 매트릭스 레벨/목표 반도체 비중. 반환 구조: { ratio, lvl, regime, regimeKo, min, max }
-    // (ratio/lvl 키는 기존 호출부와 호환 유지). 지수가 유효하지 않으면 live_market.js 값 → 매트릭스 중앙(6,000) 순으로 폴백.
+    // (ratio/lvl 키는 기존 호출부와 호환 유지). 지수가 유효하지 않으면 live_market.js 값 → 매트릭스 중앙(6,500) 순으로 폴백.
     function getTargetRatio(kospi) {
       let k = Number(kospi);
       let isFallback = false;
