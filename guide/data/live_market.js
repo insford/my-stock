@@ -1,5 +1,5 @@
 window.LIVE_MARKET_DATA = {
-  "last_updated": "2026-12-05 06:17:46",
+  "last_updated": "2026-12-05 11:58:01",
   "prices": {
     "kospi": 5241.55,
     "samsung": 190900,
@@ -10,7 +10,7 @@ window.LIVE_MARKET_DATA = {
     "gold": 21565,
     "snp500": 23990,
     "us10b": 10870,
-    "usdkrw": 1317.62,
+    "usdkrw": 1318.08,
     "tsla": 410.65,
     "nvda": 138.81,
     "spcx": 132.01,
